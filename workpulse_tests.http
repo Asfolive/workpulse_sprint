@@ -1,0 +1,115 @@
+### Environment
+@baseUrl = http://127.0.0.1:8000
+@json = application/json
+
+### 0) Listar equipes (pegar IDs existentes)
+GET {{baseUrl}}/api/equipes/
+Accept: application/json
+
+###
+GET {{baseUrl}}/api/perguntas/
+Accept: application/json
+
+### 1) Criar uma pesquisa ativa (ANOTE o id retornado)
+POST {{baseUrl}}/api/pesquisas/
+Content-Type: application/json
+Accept: application/json
+
+{
+  "titulo": "Pesquisa Setembro (exemplo)",
+  "descricao": "Questionário de clima rápido.",
+  "equipes_alvo": [7],
+  "perguntas": [2, 3, 4],
+  "inicio": "2025-09-07T09:00:00-03:00",
+  "fim": "2025-09-08T23:59:00-03:00",
+  "ativa": true
+}
+
+### 2) Conferir pesquisas
+GET {{baseUrl}}/api/pesquisas/
+Accept: application/json
+
+### 3) Simular respostas (substitua {{pesquisaId}} pelo id criado no passo 1)
+POST {{baseUrl}}/api/respostas/
+Content-Type: application/json
+Accept: application/json
+
+{
+  "pesquisa": {{pesquisaId}},
+  "pergunta": 2,
+  "colaborador": 12,
+  "valor": 8,
+  "comentario": "Tudo ok hoje."
+}
+
+###
+POST {{baseUrl}}/api/respostas/
+Content-Type: application/json
+Accept: application/json
+
+{
+  "pesquisa": {{pesquisaId}},
+  "pergunta": 3,
+  "colaborador": 12,
+  "valor": 6,
+  "comentario": "Carga de trabalho moderada."
+}
+
+###
+POST {{baseUrl}}/api/respostas/
+Content-Type: application/json
+Accept: application/json
+
+{
+  "pesquisa": {{pesquisaId}},
+  "pergunta": 4,
+  "colaborador": 12,
+  "comentario": "Uma cadeira melhor ajudaria bastante."
+}
+
+### 4) Outro colaborador (ex.: 18)
+POST {{baseUrl}}/api/respostas/
+Content-Type: application/json
+Accept: application/json
+
+{
+  "pesquisa": {{pesquisaId}},
+  "pergunta": 2,
+  "colaborador": 18,
+  "valor": 9
+}
+
+###
+POST {{baseUrl}}/api/respostas/
+Content-Type: application/json
+Accept: application/json
+
+{
+  "pesquisa": {{pesquisaId}},
+  "pergunta": 3,
+  "colaborador": 18,
+  "valor": 7
+}
+
+### 5) Listar respostas da pesquisa
+GET {{baseUrl}}/api/respostas/?pesquisa={{pesquisaId}}
+Accept: application/json
+
+### 6) (Se existir) resultados agregados
+GET {{baseUrl}}/api/pesquisas/{{pesquisaId}}/resultados/
+Accept: application/json
+
+### 7) (Opcional) envio em lote (se o endpoint existir no seu backend)
+POST {{baseUrl}}/api/respostas/lote/
+Content-Type: application/json
+Accept: application/json
+
+{
+  "pesquisa": {{pesquisaId}},
+  "colaborador": 25,
+  "itens": [
+    {"pergunta": 2, "valor": 5},
+    {"pergunta": 3, "valor": 7},
+    {"pergunta": 4, "comentario": "Preciso de monitor ultrawide."}
+  ]
+}

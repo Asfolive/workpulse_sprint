@@ -1,0 +1,54 @@
+@baseUrl = http://127.0.0.1:8000/api
+
+### Listar empresas
+GET {{baseUrl}}/empresas/
+Accept: application/json
+
+###
+
+### Listar equipes
+GET {{baseUrl}}/equipes/
+Accept: application/json
+
+###
+
+### Listar pessoas
+GET {{baseUrl}}/pessoas/
+Accept: application/json
+
+###
+
+### Listar perguntas
+GET {{baseUrl}}/perguntas/
+Accept: application/json
+
+###
+
+### Listar pesquisas
+GET {{baseUrl}}/pesquisas/
+Accept: application/json
+
+###
+
+### Ver pesquisa completa (inclui suas perguntas e equipes alvo)
+GET {{baseUrl}}/pesquisas/1/
+Accept: application/json
+
+###
+
+### Listar respostas
+GET {{baseUrl}}/respostas/
+Accept: application/json
+
+###
+
+### Enviar uma nova resposta
+POST {{baseUrl}}/respostas/
+Content-Type: application/json
+
+{
+  "pesquisa": 1,
+  "pessoa": 2,
+  "pergunta": 1,
+  "valor": "5"
+}
